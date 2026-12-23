@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\s}{\sigma}\newcommand{\la}{\lambda}\newcommand{\al}{\alpha}\newcommand{\g}{\gamma}\newcommand{\rs}{r_*}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\lgb}{\la_{\mathrm{GB}}}
+\emergencystretch=1.5em
+\title{The large-multipole test is exact for static Lovelock black holes\\ with non-positive cosmological constant}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Static black holes of Lovelock gravity are unstable if one of the effective squared speeds of gravitons is negative somewhere outside the horizon. This is seen at large multipole number in the master equations of Takahashi and Soda. Whether a hole that passes this test can still be unstable at a low multipole was left open. We show that it cannot, if the hole is static, vacuum, not extremal, free of ghosts and asymptotically flat or anti-de~Sitter. The proof is a closed $S$-deformation: with the function $T(r)$ of Takahashi and Soda and an explicit function $q$, the scalar potential $V$ becomes
+$V+fS'-S^2=\frac{\g f}{nr}\,\frac{2T'^2-TT''}{TT'}\,q^2$.
+So there is no growing scalar mode at any multipole if and only if $1/T$ is convex outside the horizon, and, with the known criterion for tensor modes and the known stability of vector modes, no growing mode at all if and only if $T$ and $1/T$ are convex functions of $r$. In anti-de~Sitter space the boundary condition is that the conformal metric at infinity stays fixed; we derive its form for the master variables. The published large-multipole thresholds of Gauss--Bonnet black holes are therefore the exact thresholds of mode stability; for example, asymptotically flat Gauss--Bonnet holes with positive coupling in $D\ge7$ have no growing mode at any mass. The statement is about single modes with real multipole number or, for branes, real momentum in the rest frame. It is not a statement about causality, and it fails for positive cosmological constant.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question and what was known}
+Lovelock gravity is the general theory of a metric with field equations of second order; its first correction to Einstein gravity is the Gauss--Bonnet term. Dotti and Gleiser \cite{DG1,DG2,GD} and Beroiz, Dotti and Gleiser \cite{BDG} found that small static Gauss--Bonnet holes in $D=5$ and $6$ are unstable, and derived the exact critical masses from large multipole number. Takahashi and Soda \cite{TS1,TS2,TS3,TS4} derived master equations for every Lovelock theory in terms of one function $T(r)$. They showed that the tensor modes are stable if and only if $T''\ge0$, that the vector modes are stable, and that the scalar modes are unstable at large multipole number $l$ if $2T'^2-TT''<0$ somewhere outside the horizon. They add in \cite[Section~V]{TS4}: ``Note that we can not say that black holes are stable even if $2T'^2-TT''$ is always positive.'' Konoplya and Zhidenko computed the regions of this ``eikonal'' instability \cite{KZ2,KZ3} and remark that they ``do not exclude possible instabilities at the lowest multipole number $\ell=2$'' \cite{KZ3}; the caution is justified, because such an instability exists for positive cosmological constant \cite{CKZ}. Their numerical study of flat Gauss--Bonnet holes in $D=5$ to $11$ \cite{KZ1} found instability only for $D=5,6$.
+
+This paper answers the question for cosmological constant $\Lambda\le0$: passing the test at large $l$ is enough for every $l$ (Theorem~\ref{A}).
+
+\subsection{Setting}\label{set}
+Let $n=D-2\ge2$ and $K\in\{1,0,-1\}$. The metric is
+\begin{equation}\label{metric} ds^2=-f\,dt^2+\frac{dr^2}f+r^2g_K,\qquad f=K-r^2\psi(r),\qquad W(\psi)=\frac{\mu}{r^{n+1}},\qquad T(r)=r^{n-1}W'(\psi),\end{equation}
+where $g_K$ is a compact space of constant curvature $K$ (the round sphere, a flat torus, a hyperbolic manifold, or a quotient) and $W$ is the polynomial of the theory; for $K=0$ the horizon may also be flat $\mathbb R^n$, with plane waves. Einstein gravity is $W=\psi-\la$, $T=r^{n-1}$, $f=K-\la r^2-\mu/r^{n-1}$. We assume on the exterior $r>r_h$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(H1)] $f>0$ for $r>r_h$, $f(r_h)=0<f'(r_h)$; $\psi$ is smooth on $[r_h,\infty)$ and tends to $\psi_\infty\le0$, with $W'>0$ at $\psi_\infty$ and at all values of $\psi$;
+\item[(H2)] $T'>0$ on $[r_h,\infty)$. This is the absence of ghosts \cite{TS3,TS4}.
+\end{itemize}
+``$\Lambda\le0$'' always means $\psi_\infty\le0$ on the branch considered. For $\psi_\infty=0$ the hole is asymptotically flat, and then $K=1$: for $K=-1$ one has $f\to-1$, and for $K=0$ equation \eqref{fe} at $r_h$ gives $\mu>0$, hence $\psi>0$ and $f<0$. For $\psi_\infty<0$ it is asymptotically anti-de~Sitter. No sign of $\mu$ or of the couplings is assumed.
+
+\emph{Modes.} A mode is a solution of the linearised field equations that depends on $t$ like $e^{\s t}$ and belongs to one harmonic on the horizon: scalar ($-\Delta S=\g S$), vector ($-\nabla^2V_i=\g_vV_i$, $\nabla^iV_i=0$) or tensor ($-\nabla^2\bar h_{ij}=\g_t\bar h_{ij}$, transverse and traceless, $n\ge3$). We put $m=\g-nK$. For the scalar type we ask $\g>\max(nK,0)$, that is $l\ge2$ on the round sphere, where $\g=l(l+n-1)$; for the vector type that $V_i$ is not a Killing field. The modes left out carry no dynamics: $\g=0$ is a change of $\mu$, up to coordinates, by Birkhoff's theorem, $m=0$ is pure gauge, and Killing fields belong to rotation \cite{TS3}. We call the others \emph{dynamical modes}. A mode is \emph{growing} if $\re\s>0$, if in some gauge its components in the coordinates $t+\rs$, $r$ are smooth at $r_h$ ($d\rs=dr/f$), and if at infinity:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[] $\psi_\infty=0$: it is bounded in some gauge (a bound by a power of $r$ is enough);
+\item[] $\psi_\infty<0$: \emph{the conformal boundary metric is fixed}, that is, in some gauge all components in the frame $f^{1/2}dt$, $f^{-1/2}dr$, $r\,e^i$ tend to $0$.
+\end{itemize}
+
+\subsection{Results}
+\begin{theorem}\label{A} Assume \emph{(H1)} and \emph{(H2)}.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] If $1/T$ is convex on $(r_h,\infty)$, i.e.\ $2T'^2-TT''\ge0$, there is no growing scalar mode, for any $\g>\max(nK,0)$.
+\item[(b)] If $1/T$ is not convex on $(r_h,\infty)$, there is a growing scalar mode for every sufficiently large eigenvalue $\g$.
+\item[(c)] Let $n\ge3$. The black hole has no growing dynamical mode of any type if and only if both $T$ and $1/T$ are convex functions of $r$ on $(r_h,\infty)$.
+\end{enumerate}\end{theorem}
+Part (b) is the argument of Takahashi and Soda, given here for all cases of the setting. Part (a) is what was open. In (c) the statements on tensor and vector modes are theirs; we give the short proofs because \cite{TS4} treats the flat spherical case.
+
+\begin{theorem}[the identity]\label{B} Let $T>0$, $T'>0$ and $f$ be smooth functions on an interval with
+\begin{equation}\label{fe} rf'=2f-2K+\frac{(n+1)\mu}T ,\end{equation}
+and let $V$ be the scalar potential \eqref{V} of Takahashi and Soda. Put
+\[H=m+\frac{n(n+1)\mu}{2T},\qquad h=\frac{HT}{r\sqrt{T'}},\qquad q=\frac{Hf'}{Hf'-2H'f},\qquad S=f\,\frac{h'}h+\frac{\g}{nr}(1-q).\]
+Where $H$, $f'$ and the denominator of $q$ are not zero,
+\begin{equation}\label{id} V+f S'-S^2=\frac{\g f}{nr}\;\frac{2T'^2-TT''}{TT'}\;q^2 .\end{equation}
+\end{theorem}
+The identity uses nothing about $W$, the horizon or signs. The signs come in through $q$: for $\Lambda\le0$ and $\mu>0$ one has $0<q\le1$ (Lemma~\ref{pos}).
+
+\begin{corollary}[Gauss--Bonnet]\label{C} Let $n\ge3$, $W=\psi+\al\psi^2-\la$ with $\al\ne0$, $\la\le0$, $1+4\al\la>0$ and $2\al\psi=-1+\sqrt{1+4\al(\la+\mu/r^{n+1})}$, the branch with an Einstein limit. Let $r_h$ be the outer horizon, $f'(r_h)>0$, $1+2\al K/r_h^2>0$, and put
+\[y_h=1-\frac{1+4\al\la}{(1+2\al K/r_h^2)^2},\qquad c_n=\frac{n-4+\sqrt{5n^2-20n+24}}{n+1}.\]
+Then \emph{(H1)} and \emph{(H2)} hold, and there is no growing dynamical mode if and only if
+\[D=5:\ |y_h|\le\tfrac12;\qquad D=6:\ |y_h|\le\tfrac{2\sqrt6}5;\qquad D\ge7:\ y_h\ge-c_n .\]
+\end{corollary}
+For $\al\mu\ge0$ one has $y_h\ge0$, so for $D\ge7$ all these holes are stable; this includes $K=1$ and $K=0$ with $\al>0$. For $K=-1$, $\al>0$ and $\mu<0$ the bound can be violated, for example $D=7$, $\al=1$, $\la=-\frac{21}{100}$, $r_h^2=\frac{50}{19}$. Special cases:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Flat, $K=1$, $\al>0$. No growing mode in $D=5$ if and only if $r_h^2\ge2(1+\sqrt2)\,\al$, in $D=6$ if and only if $r_h^2\ge2\al/(\sqrt{25+10\sqrt6}-1)$, and never one in $D\ge7$.
+\item Black branes, $K=0$, $\lgb=-\al\la$, so that $y_h=4\lgb$. No growing mode with real momentum in the rest frame if and only if $|\lgb|\le\frac18$ in $D=5$, $|\lgb|\le\frac{\sqrt6}{10}$ in $D=6$, $\lgb\ge-c_n/4$ in $D\ge7$; see Section~\ref{rel} for boosted branes and causality.
+\end{itemize}
+\textbf{Most of these numbers are not ours.} As thresholds at large multipole number or momentum they are printed in \cite{BDG} (flat, $D=5,6$), \cite{TS4} (flat, $D=5,6$), \cite{KZ2} (spherical, $D=5$ and $6$, both signs of $\al$, flat and anti-de~Sitter) and, as conditions of hyperbolicity, in \cite[(3.13), (3.14)]{ACK} (spherical, $D=5$, anti-de~Sitter, both signs of $\al$), further in \cite[(5.15)]{BEMPSS} (branes, lower bound for all $D$, and $\frac18$ in $D=5$; earlier work is quoted there). What is added is that they are the exact thresholds for all multipoles. We did not find closed bounds for $K=-1$ or for $K=1$, $D\ge7$, $\al<0$ in print. The upper bound $\sqrt6/10$ is not printed in \cite{BEMPSS}, but it follows from the expansion before (5.15) there.
+
+\begin{corollary}[Einstein gravity]\label{E} Let $W=\psi-\la$, $\la\le0$, $n\ge2$. There is no growing scalar mode, for every $K$ and every mass with $f'(r_h)>0$. With $k^2=\g$, $x=\mu/r^{n-1}$ and $H=m+\frac{n(n+1)}2x$ one has for $\mu>0$
+\[V+fS'-S^2=\frac{k^2f}{r^2}\,q^2,\qquad S=f\,\frac{h'}h+\frac{k^2(n^2-1)\,xf}{r\,[\,Hrf'+n(n^2-1)xf\,]},\qquad h=r^{n/2-1}H .\]
+\end{corollary}
+This is a second proof, by one formula, of the part $\la\le0$ of the scalar stability theorem in our paper \cite{Ca}. That paper also covers $\la>0$ for round horizons, and charged holes with $\la=0$, where the present identity does not help. For $\la=0$, $K=1$ the result is due to Ishibashi and Kodama \cite{IK}.
+
+\begin{remark}[pure Lovelock] Let $W=\psi^N$, $K=1$ and $\psi_\infty=0$. Then $T$ is a multiple of $r^p$ with $p=(n+1-2N)/N$. Here $W'(\psi_\infty)=0$ for $N\ge2$, so (H1) fails, but in the flat case the proof uses only that $f\to1$, $T\to\infty$, $rf'\to0$ and $V=O(r^{-2})$ at infinity. (H2) means $D>2N+1$; $1/T$ is convex, and $T$ is convex if and only if $D\ge3N+1$. So these holes have no growing mode if and only if $D\ge3N+1$. The stability for $D\ge3N+1$ is the result of \cite{GBD}; the instability for $D=2N+2$ is in \cite{GDa}.
+\end{remark}
+
+\subsection{Relation to other work}\label{rel}
+\emph{Effective speeds.} Reall, Tanahashi and Way \cite{RTW} define for every static Lovelock hole three functions $c_T,c_V,c_S$, the effective squared speeds of the three types of gravitons, and show that the linearised equations are not hyperbolic where one of them is negative. In terms of $T$ their formulas (5.13), (5.14) are
+\begin{equation}\label{speeds} c_T=\frac{rT''}{(n-2)T'},\qquad c_V=\frac{rT'}{(n-1)T},\qquad c_S=\frac{r(2T'^2-TT'')}{nTT'} .\end{equation}
+So ``$T$ and $1/T$ are convex'' says exactly that no effective squared speed is negative outside the horizon. Theorem~\ref{A} can be read like this: for $\Lambda\le0$, a static ghost-free hole that is unstable has already lost hyperbolicity.
+
+\emph{Special cases of sufficiency.} Two papers state special cases of (a) without a proof for all multipoles: \cite{TS4}, after equation (61), for the scalar modes of flat holes in $D=6$, and \cite[Section~3]{KZ4} for $D=5$ in anti-de~Sitter space, on the basis of effective potentials constructed for the lowest multipoles; for $D=6$ the latter reports a numerical search without growing modes. For tensor modes in $D=6$ a proof is in \cite{BDG}.
+
+\emph{Computer-assisted work of A.~D.~Ignatius.} Several verification packages were deposited on Zenodo in November and December 2026. The first \cite{Ig1}, dated 30~November, has the title ``Verification bundle for: High-harmonic scalar stability at zeros of the eikonal coefficient for spherical Lovelock black holes''. On 24~December its page answered that the record is gone, and only the entry in the DataCite catalogue (title, author, one sentence) could be read. The later packages (5, 8 and 14~December, \cite{Ig2}) belong to a paper ``Mode stability at the eikonal threshold: critical Einstein--Gauss--Bonnet black holes \dots''. According to their description they contain interval-arithmetic certificates for the scalar modes of flat spherical Gauss--Bonnet holes in $D=5$, from the critical radius upwards, and in $D=6$, for all $l\ge2$, and cutoffs from a theorem for large $l$. We found the packages but not the text of either paper, so we cannot say how much of Theorem~\ref{A} is stated there; we did not rerun the certificates. The flat, spherical cases $D=5$ and $6$ at and above the threshold should be credited to this work. The proof below is independent of it and does not use a computer.
+
+\emph{Large multipole number.} Gannouji, Riffo Vald\'es, Rozas-Rojas and Tapia P\'erez \cite{GRRT} (30~November 2026) relate the eikonal spectrum of Lovelock holes to Penrose limits and give conditions for the loss of hyperbolicity. We found no statement on low multipoles there.
+
+\emph{Branes.} For Gauss--Bonnet branes in $D=5$ the instability for $\lgb<-\frac18$ was found in \cite{BLMSY1}, and causality of the boundary theory requires $-\frac7{36}\le\lgb\le\frac9{100}$ \cite{BLMSY2,BM}. For Lovelock branes see \cite{TS5,BKP,CEP}. Buchel, Hoult and Kovtun \cite{BHK} showed in June 2026 that branes with $\lgb$ outside $[-\frac7{36},\frac9{100}]$ \emph{are} unstable after a Lorentz boost along the brane. For $\frac9{100}<\lgb\le\frac18$ this does not contradict Corollary~\ref{C}: the unstable modes have a real momentum in the boosted frame and therefore a complex frequency \emph{and} a complex momentum in the rest frame of the brane, while a mode here has real $\g$. The bound $|\lgb|\le\frac18$ must be read with this restriction, ``no growing mode with real momentum in the rest frame''. For $D\ge7$ the causality bound in \cite[(5.12)]{BEMPSS} is stricter than the stability bound.
+
+\subsection{Limits}\label{lim}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Single modes of the linearised equations. No rate of decay, no bound for sums of infinitely many modes, nothing non-linear. Mode stability in our sense does not mean that the theory is causal.
+\item Static holes in vacuum with $\psi_\infty\le0$. For $\Lambda>0$ the statement is false: Gauss--Bonnet--de~Sitter holes have an instability at $l=2$ outside the eikonal region \cite{CKZ}. The proof fails there because $f'$ changes sign and $q$ has a pole.
+\item Without charge. The master equations of charged Lovelock holes are in \cite{Tak1,Tak}.
+\item Holes without ghosts, with a non-degenerate horizon, on a branch with $W'>0$.
+\item The master equations are cited from \cite{TS3}. For Gauss--Bonnet gravity in $D=5,6$ we tested the scalar and the tensor equation in the full linearised field equations (program~4). The vector equation, and the scalar and tensor equation with cubic and higher Lovelock terms, are used as printed.
+\end{itemize}
+
+\subsection{The search for earlier work}\label{search}
+We have not found Theorem~\ref{A}(a) or formula \eqref{id} in the literature. On 23 and 24 December 2026 we looked through the INSPIRE lists of papers citing \cite{TS3,TS4,TS5,Tak,RTW,GD,BDG,KZ1,KZ2,KZ3,Ki,KT} by title and abstract; INSPIRE full text for ``S-deformation'' with ``Lovelock'' or ``Gauss--Bonnet'' and for ``eikonal instability''; the arXiv listings of gr-qc, hep-th and math-ph for October, November and December 2026 (up to 23 December), by words in the titles; DataCite, which contains Zenodo; and Crossref, HAL, GitHub, MathOverflow and the open index of hexagonmath.org with one or two queries each. Most of the papers were not read in full. Not reached: OpenAlex, Semantic Scholar, OSF, Google Scholar and ADS.
+
+\section{The master equation in a simple form}
+The scalar potential of \cite[(6.19)]{TS3} is, with $h$ as in Theorem~\ref{B} (there $NT=2h$),
+\begin{equation}\label{V} V=\frac{2\g f}{nr}\,\frac{(rh)'}{rh}-f S_0'+S_0^2,\qquad S_0=f\,\frac{h'}h ,\end{equation}
+and the master variable satisfies $-d^2\Psi/d\rs^2+V\Psi=-\s^2\Psi$. Equation \eqref{fe} follows from \eqref{metric}: $\psi'=-(n+1)\mu/(r^3T)$. It is equivalent to the first of the relations
+\begin{equation}\label{fe2} n(rf'-2f)=2(H-\g),\qquad n(rf''-f')=2H',\end{equation}
+and the second is its derivative. Put $u=h\Psi$ and
+\begin{equation}\label{g} g=\frac{T'}{(HT)^2}=-\frac{(1/T)'}{H^2}>0,\qquad\text{so that}\quad \frac1{h^2}=r^2g,\quad \frac1{(rh)^2}=g .\end{equation}
+Since $d\Psi/d\rs+S_0\Psi=fu'/h$, the master equation becomes
+\begin{equation}\label{ueq}(f r^2g\,u')'=-\frac\g n\,r g'\,u+\s^2\,\frac{r^2g}f\,u .\end{equation}
+The energy that belongs to it is
+\begin{equation}\label{en} E[u]=\int_{r_h}^\infty\Bigl(f r^2g\,|u'|^2-\frac\g n\,r g'\,|u|^2\Bigr)dr,\qquad \|u\|^2=\int_{r_h}^\infty\frac{r^2g}f|u|^2dr=\int|\Psi|^2d\rs .\end{equation}
+With $H'=\frac{n(n+1)}2\mu\,(1/T)'$ one gets from \eqref{g}
+\begin{equation}\label{gp} -g'=\frac{(1/T)''}{H^2}-n(n+1)\mu\,\frac{\bigl((1/T)'\bigr)^2}{H^3}.\end{equation}
+This shows the whole problem. For $\g\to\infty$ also $H\to\infty$, the second term is small against the first, and the convexity of $1/T$ decides. For a fixed $\g$ and $\mu>0$ the second term has the wrong sign. Theorem~\ref{B} says that this term can be removed completely. For $\mu\le0$ it has the good sign.
+
+\begin{lemma}\label{pos} Assume \emph{(H1)}, \emph{(H2)} and $\g>\max(nK,0)$. Then $H>0$ on $[r_h,\infty)$. If $\mu>0$, then also $f'>0$ on $[r_h,\infty)$ and $0<q\le1$ there.\end{lemma}
+\begin{proof} By \eqref{fe2} $H(r_h)=\g+\frac n2r_hf'(r_h)>0$. If $\mu\le0$, then $H'\ge0$ because $(1/T)'<0$, so $H>0$. If $\mu>0$, then $H>m>0$ and $H'<0$. By \eqref{fe2} $(f'/r)'=2H'/(nr^2)<0$, and $f'/r=-2\psi-r\psi'\to-2\psi_\infty\ge0$. So $f'/r>0$. Then $Hf'-2H'f\ge Hf'>0$.\end{proof}
+
+\section{The two ends}\label{ends}
+In the gauge of Zerilli the perturbation is $h_{tt}=f\,a\,S$, $h_{tr}=b\,S$, $h_{rr}=(c/f)S$, $h_{ij}=r^2e\,S\,(g_K)_{ij}$, times $e^{\s t}$. For $m\ne0$ every scalar mode can be brought to this gauge in exactly one way. By \cite[(6.8)--(6.12)]{TS3}, with $\phi=u/T$,
+\begin{equation}\label{dic} e=-\frac{nrf u'+\g u}{HT},\quad b=\frac{r\s}f(\phi+e),\quad c=-\frac{\g\phi}{nf}+re'-\frac{He}{nf},\quad a=c+\frac{rT''}{T'}\,e .\end{equation}
+
+\begin{lemma}\label{hor} Let $\re\s>0$. The mode is smooth at the future horizon if and only if $e^{-\s\rs}u$ is smooth at $r_h$.\end{lemma}
+\begin{proof} In the coordinates $v=t+\rs$, $r$ the components are $fa$, $b-a$ and $(a+c-2b)/f$, and $e$. The change from any gauge to the present one is made with $h_{ti}$, $h_{ri}$, the trace-free part of $h_{ij}$ and its first derivative, without division by $f$ in these coordinates, so it is smooth if the mode is. For a regular mode therefore $fa$, $b-a$ and $e$, hence $fb$ and by \eqref{dic} $\phi=fb/(r\s)-e$, are smooth after multiplication by $e^{-\s\rs}$. Conversely let $u=e^{\s\rs}\Phi$ with $\Phi$ smooth. We drop the factor $e^{\s\rs}$; then $fu'$ stands for $\s\Phi+f\Phi'$, and $e$, $fa$, $fb$, $fc$ are smooth. At $r_h$ one has $He=-(nr\s+\g)\phi$, so $f(b-a)=(r\s+\frac\g n)\phi+\frac{He}n=0$. Put $Y=r(rh)'/(rh)$. Then $rg'/g=-2Y$, and \eqref{ueq} at $r_h$ gives $(2\s+f')\Phi'=\bigl[\frac{2\g Y}{nr^2}-\frac{2\s(1-Y)}r\bigr]\Phi$. Expanding \eqref{dic} to first order in $f$, with $(HT)'=mT'$, one finds
+\[\frac{f(a+c-2b)}2=-\frac f{HT}\Bigl\{\frac{nr^2}2(2\s+f')\Phi'-[\g Y-nr\s(1-Y)]\Phi\Bigr\}+O(f^2)=O(f^2).\]
+So $b-a$ and $(a+c-2b)/f$ are smooth.\end{proof}
+
+\begin{lemma}[boundary condition]\label{bc} Let $\psi_\infty<0$ and $\re\s>0$. A scalar mode keeps the conformal boundary metric fixed if and only if
+\begin{equation}\label{bcu} f r^2g\,u'\to0\qquad(r\to\infty).\end{equation}
+Then $u$ is bounded and $u'=O(r^{-3})$. In terms of $\Psi$: for $n\ge5$ this holds if and only if $\int|\Psi|^2d\rs$ converges at infinity, for $n=4$ it is $\Psi\to0$, for $n=3$ it excludes the logarithmic solution, for $n=2$ it is a Robin condition.\end{lemma}
+\begin{proof} Let $k^2=-\psi_\infty$ and $w=W'(\psi_\infty)$. Then $T=wr^{n-1}(1+O(r^{-n-1}))$, $f=k^2r^2+O(1)$, $H\to m$, and $r^2g\sim(n-1)\,r^{2-n}/(wm^2)$. By \eqref{ueq} $(fr^2gu')'=O(r^{-n})u$. Hence $u=O(1)+O(r^{n-3})$, with $\log r$ for $n=3$, and $fr^2gu'$ has a limit $\beta$. If $\beta=0$, then $fr^2gu'=O(r^{1-n})$, $u'=O(r^{-3})$ and $u$ is bounded; \eqref{dic} gives $a,c,e=O(r^{1-n})$ and $b=O(r^{-n})$, so all frame components tend to $0$. Let $\beta\ne0$. By \eqref{dic}
+\[e\to e_0=-\frac{nm}{n-1}\,\beta\ne0,\qquad \phi\to0,\ re'\to0,\qquad c\to0,\quad b\to0,\quad a\to(n-2)e_0 .\]
+Suppose that a gauge vector $\xi_t=X_tS$, $\xi_r=X_rS$, $\xi_i=r^2Z\,\partial_iS$ (times $e^{\s t}$) makes all frame components tend to $0$. The trace-free part of $h_{ij}$ gives $Z\to0$, because $\nabla_i\nabla_jS$ is not pure trace for $m\ne0$. The trace gives $e+2fX_r/r\to0$. The component $h_{ti}$ gives $X_t+\s r^2Z=o(r^2)$, so $X_t=o(r^2)$. Now
+\[\frac{h_{tt}}f=\Bigl[a+\frac{2\s X_t}f-f'X_r\Bigr]S\to\bigl[(n-2)e_0+e_0\bigr]S=(n-1)e_0S\ne0,\]
+since $rf'/f\to2$. This is a contradiction. The last sentence of the lemma follows from $\Psi=u/h$, $h\sim r^{n/2-1}$, and $u\sim1$ or $r^{n-3}$ (or $\log r$).\end{proof}
+
+\section{Proof of Theorem \ref{B}}
+Put $B=\frac\g n\,r g(1-q)$ and $\eta=\frac{\g(1-q)}{nrf}$, so that $B=fr^2g\,\eta$ and $S=S_0+f\eta$. From \eqref{V}, \eqref{g} and $(\log r^2g)'=-2h'/h$,
+\begin{equation}\label{red} V+fS'-S^2=\frac f{r^2g}\Bigl[-\frac\g n\,rg'+B'-B\eta\Bigr].\end{equation}
+We show that
+\begin{equation}\label{lem} -\frac\g n\,rg'+B'-B\eta=\frac\g n\,r\,\frac{(1/T)''}{H^2}\,q^2 .\end{equation}
+Divided by $r^2g/f$ this is \eqref{id}, since $(1/T)''/(gH^2)=-(1/T)''/(1/T)'=(2T'^2-TT'')/(TT')$.
+
+Let $\rho=r(1/T)''/(1/T)'$. Dividing \eqref{lem} by $\frac\g n\,g\,q^2$ and writing $\delta=1/q-1=-2fH'/(Hf')$, we have to show
+\begin{equation}\label{todo}(1+\delta)^2+r\delta'-(1+\delta)\Bigl(1+\frac{rg'}g\Bigr)-\frac{\g\delta^2}{nf}+\rho=0 .\end{equation}
+From \eqref{g}, $rg'/g=\rho-2rH'/H=\rho+\delta\,rf'/f$. If $\mu\ne0$, then $H''/H'=(1/T)''/(1/T)'$, and with $rf''/f'=1+2H'/(nf')=1-\delta H/(nf)$ from \eqref{fe2}
+\[r\delta'=\delta\Bigl(\rho+\frac{rf'}f-\frac{rH'}H-\frac{rf''}{f'}\Bigr)=\delta\Bigl(\rho+\frac{rf'}f+\frac{\delta rf'}{2f}-1+\frac{\delta H}{nf}\Bigr).\]
+Insert both into \eqref{todo}. The terms with $\rho$ cancel, the terms linear in $\delta$ cancel, and what remains is
+\[\delta^2\Bigl[1-\frac{rf'}{2f}+\frac{H-\g}{nf}\Bigr]=\frac{\delta^2}{2nf}\bigl[2(H-\g)-n(rf'-2f)\bigr]=0\]
+by \eqref{fe2}. For $\mu=0$ one has $\delta=0$ and \eqref{todo} is trivial.\hfill$\square$
+
+\section{Proof of Theorem \ref{A}}
+\emph{Behaviour of a growing scalar mode.} By Lemma~\ref{hor}, $u$ and $fu'$ are $O(e^{\s\rs})$ at the horizon and tend to $0$. If $\psi_\infty=0$, then $V=O(r^{-2})$ and $\Psi$ is a combination of solutions $e^{\pm\s\rs}(1+o(1))$; if the growing one occurred, $e$ in \eqref{dic} and $a+\frac{rf'}{2f}e=re'\,(1+O(1/r))$ would grow exponentially. No gauge removes this: if all components are bounded by a power of $r$ in some gauge, then, in the notation of the proof of Lemma~\ref{bc}, so are $Z$, $X_t$ and $e+2fX_r/r$, and with $h_{tt}$ also $a+\frac{rf'}{2f}e$. So $u$ and $u'$ decay exponentially. If $\psi_\infty<0$, Lemma~\ref{bc} holds. In all cases $\|u\|$ and $E[u]$ are finite. Multiply \eqref{ueq} by $\bar u$ and integrate; the boundary term $fr^2g\,u'\bar u$ vanishes at both ends. So
+\begin{equation}\label{final} E[u]=-\s^2\|u\|^2 .\end{equation}
+If $E[u]\ge0$, then $\s^2$ is real and not positive, against $\re\s>0$. So for (a) it is enough to show $E[u]\ge0$.
+
+\emph{(a), $\mu\le0$.} By \eqref{gp} and Lemma~\ref{pos} $-g'\ge0$, so $E[u]\ge0$. (Here $K=-1$: \eqref{fe} at $r_h$ gives $K<0$.)
+
+\emph{(a), $\mu>0$.} By Lemma~\ref{pos} $q$ is smooth on $[r_h,\infty)$ with values in $(0,1]$, and $\eta=-2\g H'/(nr(Hf'-2H'f))$ is smooth there too. Equation \eqref{lem} gives for every $u$
+\begin{equation}\label{sq} fr^2g|u'|^2-\frac\g n\,rg'|u|^2=fr^2g\,|u'+\eta u|^2+\frac\g n\,r\,\frac{(1/T)''}{H^2}\,q^2|u|^2-\bigl(B|u|^2\bigr)' .\end{equation}
+$B$ vanishes at the horizon together with $1-q$. At flat infinity $u$ decays exponentially. For $\psi_\infty<0$, $u$ is bounded, $rg=O(r^{1-n})$ and $1-q=O(r^{1-n})$, so $B|u|^2\to0$. Integration of \eqref{sq} gives $E[u]\ge0$ if $1/T$ is convex.
+
+\emph{(b)} Let $(1/T)''<0$ on an interval $J\subset(r_h,\infty)$ and take a smooth $u\ne0$ with support in $J$. For $\g\to\infty$ we have $H=\g\,(1+O(1/\g))$ uniformly on $J$, so by \eqref{gp}
+\[\g^2E[u]=\frac\g n\Bigl(\int_Jr\,(1/T)''\,|u|^2dr+O(1/\g)\Bigr)+O(1)\to-\infty .\]
+So $E[u]<0$ for all $\g$ above some $\g_0$. Fix such an eigenvalue. The form $E$ on all $u$ with $\int r^2g(f|u'|^2+|u|^2/f)\,dr<\infty$ is closed and bounded from below by a multiple of $\|u\|^2$, because $-\frac\g nrg'=\frac{r^2g}f\cdot U$ with $U=\frac{2\g f}{nr}\frac{(rh)'}{rh}$, and $U$ is bounded: it tends to $0$ at the horizon and at flat infinity, and to $\g k^2$ in the anti-de~Sitter case. Let $A$ be the self-adjoint operator of this form. In the anti-de~Sitter case functions in its domain satisfy \eqref{bcu}, because constants near infinity belong to the form domain. The essential spectrum of $A$ lies in $[0,\infty)$: $U\to0$ at the horizon and at flat infinity, and an anti-de~Sitter end contributes nothing, since for form-bounded $u$ one has $|u(r)|^2\le2|u(R)|^2+C\int_R^r\rho^{n-4}d\rho$, and the part of $\|u\|^2$ beyond $R$ is $O(R^{-1})$, uniformly. So $\inf\operatorname{spec}A<0$ is an eigenvalue $-\s^2$ with $\s>0$. Its eigenfunction solves \eqref{ueq}. At the horizon, a regular singular point with exponents $\pm\s/f'(r_h)$, it belongs to the larger exponent, so $e^{-\s\rs}u$ is smooth. At flat infinity it decays exponentially, and in the anti-de~Sitter case \eqref{bcu} holds. By Lemmas~\ref{hor} and~\ref{bc} it is a growing mode.
+
+\emph{(c), vector modes.} Let $h_{ti}=\mathsf v\,V_i$, $h_{ri}=\mathsf wV_i$, times $e^{\s t}$, and $\omega=fT'\mathsf w$. The equations \cite[(5.5)--(5.8)]{TS3} are
+\[\s\mathsf v=\frac{f\omega'}{T'},\qquad \Bigl(\frac f{r^2T'}\,\omega'\Bigr)'=\Bigl(\frac{\kappa}{r^3T}+\frac{\s^2}{r^2T'f}\Bigr)\omega,\qquad \kappa=\frac{\g_v}{n-1}-K .\]
+From $\int|\nabla_iV_j+\nabla_jV_i|^2=2(\g_v-(n-1)K)\int|V|^2$ we get $\kappa>0$. Regularity at the future horizon means that $\mathsf v$ and $f\mathsf w$, and so $\omega$, are $e^{\s\rs}$ times smooth functions. For $\psi_\infty<0$ the solutions behave like $1$ and $r^{n-1}$, and $f\omega'/(r^2T')=\s\mathsf v/r^2$ has a limit; the frame component of $h_{ri}$ tends to $0$ in both cases. A change of gauge $\xi_i=r^2ZV_i$ adds $\s Z$ to $\mathsf v/r^2$ and $Z(\nabla_iV_j+\nabla_jV_i)$ to $h_{ij}/r^2$. So the boundary metric is fixed if and only if $f\omega'/(r^2T')\to0$, and then $\omega$ is bounded. For $\psi_\infty=0$ a growing vector or tensor mode decays exponentially at infinity, as in the scalar case. Multiplication by $\bar\omega$ and integration give
+\[\int\Bigl(\frac f{r^2T'}|\omega'|^2+\frac\kappa{r^3T}|\omega|^2\Bigr)dr=-\s^2\int\frac{|\omega|^2}{r^2T'f}\,dr,\]
+which is impossible for $\re\s>0$. So there is no growing vector mode, whatever the sign of $T''$ and $(1/T)''$.
+
+\emph{(c), tensor modes.} Let $h_{ij}=r^2\chi\,\bar h_{ij}$, times $e^{\s t}$. Equation \cite[(4.5)]{TS3} is
+\[(fr^2T'\chi')'=\frac{2K+\g_t}{n-2}\,rT''\chi+\s^2\,\frac{r^2T'}f\,\chi .\]
+On a compact space $\int|\nabla_i\bar h_{jk}-\nabla_j\bar h_{ik}|^2=2(\g_t+nK)\int|\bar h|^2$, so $2K+\g_t\ge n-2>0$ for $K=-1$; for $K=0,1$ clearly $2K+\g_t\ge0$. For $\psi_\infty<0$ the boundary metric is fixed if and only if $\chi\to0$, and then $\chi=O(r^{-n-1})$. If $T''\ge0$, multiplication by $\bar\chi$ and integration exclude $\re\s>0$ as before. If $T''<0$ on an interval, take $\chi$ with support there. There are infinitely many tensor harmonics for $n\ge3$ and $\g_t$ is unbounded, so for large $\g_t$ the energy is negative. As in (b), with the Friedrichs extension ($\chi\to0$), there is a growing mode.
+
+Together with (a) and (b) this proves (c).\hfill$\square$
+
+\begin{remark} If $1/T$ is convex, the operator $A$ has no eigenvalue $0$ either: $E[u]=0$ would give $u=0$ where $(1/T)''>0$, hence everywhere. Such points exist because $1/T$ is positive and tends to $0$, so it is not a linear function.\end{remark}
+
+\section{Proof of the corollaries}
+\emph{Corollary \ref{C}.} Let $A=1+4\al\la$ and $x=4\al\mu/(Ar^{n+1})$. Then $(1+2\al\psi)^2=A(1+x)$ and $T=\sqrt A\,r^{n-1}\sqrt{1+x}$. Put $t=\frac{n+1}2\frac x{1+x}$. One computes
+$rT'/T=\tau:=n-1-t$, $rt'=-(n+1)t+2t^2$ and
+\begin{equation}\label{gb} \frac{rT''}{T'}=\frac{(n-1)(n-2)-(n-4)t-t^2}\tau,\qquad \frac{r(2T'^2-TT'')}{TT'}=\frac{n(n-1)-3nt+3t^2}\tau .\end{equation}
+Since $x>-1$, $t<\frac{n+1}2\le n-1$, so $\tau>0$ and (H2) holds. If $\al\mu>0$, $t$ falls from $t(r_h)>0$ to $0$; if $\al\mu<0$, it rises from $t(r_h)<0$ to $0$. By $\psi(r_h)=K/r_h^2$ one has $t(r_h)=\frac{n+1}2\,y_h$.
+
+$1/T$ convex: for $n=3$ the numerator is $3(1-t)(2-t)$, and $t<2$, so the condition is $t\le1$. For $n=4$ it is $3(t-2)^2\ge0$. For $n\ge5$ the discriminant $3n(4-n)$ is negative, and there is no condition.
+
+$T$ convex: $t^2+(n-4)t-(n-1)(n-2)\le0$, that is $-t_-\le t\le t_+$ with $t_\mp=\frac12\bigl[\sqrt{5n^2-20n+24}\pm(n-4)\bigr]$. For $n=3$, $t_-=1$ and $t_+=2$; for $n=4$, $t_\mp=\sqrt6$; for $n\ge5$, $t_+\ge\frac{n+1}2$ because $5n^2-20n+24-(2n-3)^2=(n-3)(n-5)\ge0$.
+
+Each condition says that $t$ lies in an interval that contains $0$, so it holds for all $r>r_h$ if and only if it holds at $r_h$. Insert $t(r_h)=\frac{n+1}2y_h$ and use Theorem~\ref{A}. In the flat case $1/(1+2\al/r_h^2)^2\ge\frac12$ and $\ge1-\frac{2\sqrt6}5=1/(25+10\sqrt6)$ give the two bounds.\hfill$\square$
+
+\emph{Corollary \ref{E}.} For $T=r^{n-1}$, $(2T'^2-TT'')/(TT')=n/r$ and $H'=-\frac{n(n^2-1)}2\frac xr$. Insert this into Theorem~\ref{B} and use Theorem~\ref{A}(a). For $\mu\le0$ use $S_0$ instead of $S$.\hfill$\square$
+
+\section*{Programs}
+The folder \texttt{programs} of the repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-lovelock-stability-test}\end{center}
+contains seven programs. (1)~Identity \eqref{id} from the printed potential \cite[(6.19)]{TS3}, on random backgrounds with $W$ of degree $1$ to $5$, exact fractions. (2)~Identity \eqref{lem} as an identity between polynomials with all letters free. (3)~The Einstein case and the potential of Kodama and Ishibashi \cite{KI1}. (4)~The scalar and tensor master equations in the linearised field equations of Gauss--Bonnet gravity, computed from the full metric in $D=5,6$, exact modulo a prime. (5)~Section~\ref{ends}: regularity at the horizon and the limits at infinity. (6)~The formulas \eqref{speeds} and \eqref{gb}, Corollary~\ref{C} against a scan of both convexity conditions, and the comparison with printed numbers. (7)~An illustration in floating point: number of growing modes on both sides of the threshold, also for cubic Lovelock gravity. Each program contains controls, changed statements that must be rejected. A test at sample points is not a proof; the proofs are the ones on paper.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{ACK} T.~Andrade, E.~C\'aceres, C.~Keeler, Boundary causality versus hyperbolicity for spherical black holes in Gauss--Bonnet gravity, Class.\ Quant.\ Grav.\ 34 (2017) 135003, arXiv:1610.06078.
+\bibitem{BDG} M.~Beroiz, G.~Dotti, R.~J.~Gleiser, Gravitational instability of static spherically symmetric Einstein--Gauss--Bonnet black holes in five and six dimensions, Phys.\ Rev.\ D 76 (2007) 024012, arXiv:hep-th/0703074.
+\bibitem{BKP} J.~de~Boer, M.~Kulaxizi, A.~Parnachev, Holographic Lovelock gravities and black holes, JHEP 06 (2010) 008, arXiv:0912.1877.
+\bibitem{BLMSY1} M.~Brigante, H.~Liu, R.~C.~Myers, S.~Shenker, S.~Yaida, Viscosity bound violation in higher derivative gravity, Phys.\ Rev.\ D 77 (2008) 126006, arXiv:0712.0805.
+\bibitem{BLMSY2} M.~Brigante, H.~Liu, R.~C.~Myers, S.~Shenker, S.~Yaida, The viscosity bound and causality violation, Phys.\ Rev.\ Lett.\ 100 (2008) 191601, arXiv:0802.3318.
+\bibitem{BEMPSS} A.~Buchel, J.~Escobedo, R.~C.~Myers, M.~F.~Paulos, A.~Sinha, M.~Smolkin, Holographic GB gravity in arbitrary dimensions, JHEP 03 (2010) 111, arXiv:0911.4257.
+\bibitem{BHK} A.~Buchel, R.~E.~Hoult, P.~Kovtun, Instability of 5D Gauss--Bonnet black branes, JHEP 10 (2026) 052, arXiv:2606.19049.
+\bibitem{BM} A.~Buchel, R.~C.~Myers, Causality of holographic hydrodynamics, JHEP 08 (2009) 016, arXiv:0906.2922.
+\bibitem{CEP} X.~O.~Camanho, J.~D.~Edelstein, M.~F.~Paulos, Lovelock theories, holography and the fate of the viscosity bound, JHEP 05 (2011) 127, arXiv:1010.1682.
+\bibitem{Ca} A.~Canli, Scalar-type mode stability of static vacuum black holes with a cosmological constant in every dimension, preprint, 24 December 2026, \url{https://github.com/arhancanli/quantavane-black-hole-stability}.
+\bibitem{CKZ} M.~A.~Cuyubamba, R.~A.~Konoplya, A.~Zhidenko, Quasinormal modes and a new instability of Einstein--Gauss--Bonnet black holes in the de~Sitter world, Phys.\ Rev.\ D 93 (2016) 104053, arXiv:1604.03604.
+\bibitem{DG1} G.~Dotti, R.~J.~Gleiser, Gravitational instability of Einstein--Gauss--Bonnet black holes under tensor mode perturbations, Class.\ Quant.\ Grav.\ 22 (2005) L1, arXiv:gr-qc/0409005.
+\bibitem{DG2} G.~Dotti, R.~J.~Gleiser, Linear stability of Einstein--Gauss--Bonnet static spacetimes. Part I: tensor perturbations, Phys.\ Rev.\ D 72 (2005) 044018, arXiv:gr-qc/0503117.
+\bibitem{GBD} R.~Gannouji, Y.~Rodr\'iguez Baez, N.~Dadhich, Pure Lovelock black holes in dimensions $d=3N+1$ are stable, Phys.\ Rev.\ D 100 (2019) 084011, arXiv:1907.09503.
+\bibitem{GDa} R.~Gannouji, N.~Dadhich, Stability and existence analysis of static black holes in pure Lovelock theories, Class.\ Quant.\ Grav.\ 31 (2014) 165016, arXiv:1311.4543.
+\bibitem{GRRT} R.~Gannouji, J.~Riffo Vald\'es, M.~Rozas-Rojas, L.~Tapia P\'erez, Penrose limit and the stability of Lovelock black holes, arXiv:2612.00277.
+\bibitem{GD} R.~J.~Gleiser, G.~Dotti, Linear stability of Einstein--Gauss--Bonnet static spacetimes. Part II: vector and scalar perturbations, Phys.\ Rev.\ D 72 (2005) 124002, arXiv:gr-qc/0510069.
+\bibitem{Ig1} A.~D.~Ignatius, Verification bundle for: High-harmonic scalar stability at zeros of the eikonal coefficient for spherical Lovelock black holes, Zenodo, 30 November 2026, doi:10.5281/zenodo.24666069 (record no longer available on 24 December 2026).
+\bibitem{Ig2} A.~D.~Ignatius, Verification package for: Mode stability at the eikonal threshold: critical Einstein--Gauss--Bonnet black holes and the onset of negative spectrum, Zenodo, version 3, 14 December 2026, doi:10.5281/zenodo.25172862; earlier versions, with ``onset of instability'' in the title, doi:10.5281/zenodo.24852579 (5 December), 24988520 and 24989243 (8 December).
+\bibitem{IK} A.~Ishibashi, H.~Kodama, Stability of higher-dimensional Schwarzschild black holes, Prog.\ Theor.\ Phys.\ 110 (2003) 901, arXiv:hep-th/0305185.
+\bibitem{Ki} M.~Kimura, A simple test for stability of black hole by $S$-deformation, Class.\ Quant.\ Grav.\ 34 (2017) 235007, arXiv:1706.01447.
+\bibitem{KT} M.~Kimura, T.~Tanaka, Robustness of the $S$-deformation method for black hole stability analysis, Class.\ Quant.\ Grav.\ 35 (2018) 195008, arXiv:1805.08625.
+\bibitem{KI1} H.~Kodama, A.~Ishibashi, A master equation for gravitational perturbations of maximally symmetric black holes in higher dimensions, Prog.\ Theor.\ Phys.\ 110 (2003) 701, arXiv:hep-th/0305147.
+\bibitem{KZ1} R.~A.~Konoplya, A.~Zhidenko, (In)stability of $D$-dimensional black holes in Gauss--Bonnet theory, Phys.\ Rev.\ D 77 (2008) 104004, arXiv:0802.0267.
+\bibitem{KZ2} R.~A.~Konoplya, A.~Zhidenko, Eikonal instability of Gauss--Bonnet--(anti-)de~Sitter black holes, Phys.\ Rev.\ D 95 (2017) 104005, arXiv:1701.01652.
+\bibitem{KZ3} R.~A.~Konoplya, A.~Zhidenko, The portrait of eikonal instability in Lovelock theories, JCAP 05 (2017) 050, arXiv:1705.01656.
+\bibitem{KZ4} R.~A.~Konoplya, A.~Zhidenko, Quasinormal modes of Gauss--Bonnet--AdS black holes: towards holographic description of finite coupling, JHEP 09 (2017) 139, arXiv:1705.07732.
+\bibitem{RTW} H.~S.~Reall, N.~Tanahashi, B.~Way, Causality and hyperbolicity of Lovelock theories, Class.\ Quant.\ Grav.\ 31 (2014) 205005, arXiv:1406.3379.
+\bibitem{Tak1} T.~Takahashi, Fatal effects of charges on stability of black holes in Lovelock theory, Prog.\ Theor.\ Phys.\ 125 (2011) 1289, arXiv:1102.1785.
+\bibitem{Tak} T.~Takahashi, Instability of charged Lovelock black holes: vector perturbations and scalar perturbations, Prog.\ Theor.\ Exp.\ Phys.\ 2013 (2013) 013E02, arXiv:1209.2867.
+\bibitem{TS1} T.~Takahashi, J.~Soda, Stability of Lovelock black holes under tensor perturbations, Phys.\ Rev.\ D 79 (2009) 104025, arXiv:0902.2921.
+\bibitem{TS2} T.~Takahashi, J.~Soda, Instability of small Lovelock black holes in even dimensions, Phys.\ Rev.\ D 80 (2009) 104021, arXiv:0907.0556.
+\bibitem{TS3} T.~Takahashi, J.~Soda, Master equations for gravitational perturbations of static Lovelock black holes in higher dimensions, Prog.\ Theor.\ Phys.\ 124 (2010) 911, arXiv:1008.1385.
+\bibitem{TS4} T.~Takahashi, J.~Soda, Catastrophic instability of small Lovelock black holes, Prog.\ Theor.\ Phys.\ 124 (2010) 711, arXiv:1008.1618.
+\bibitem{TS5} T.~Takahashi, J.~Soda, Pathologies in Lovelock AdS black branes and AdS/CFT, Class.\ Quant.\ Grav.\ 29 (2012) 035008, arXiv:1108.5041.
+\end{thebibliography}
+\end{document}
