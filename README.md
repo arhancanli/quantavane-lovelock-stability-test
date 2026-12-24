@@ -1,6 +1,6 @@
 # The large-multipole test is exact for static Lovelock black holes with non-positive cosmological constant
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Takahashi and Soda derived master equations for the perturbations of static black holes in every Lovelock theory ([arXiv:1008.1385](https://arxiv.org/abs/1008.1385)) in terms of one function T(r), and showed that a hole is unstable at large multipole number if 2T'² − TT'' < 0 (scalar modes) or T'' < 0 (tensor modes) somewhere outside the horizon ([arXiv:1008.1618](https://arxiv.org/abs/1008.1618)). They left open whether a hole that passes this test is stable. For cosmological constant Λ ≤ 0 it is.
 
@@ -22,10 +22,10 @@ In anti-de Sitter space the boundary condition is that the conformal metric at i
 
 ## Limits
 - Single modes of the linearised equations. No decay rate, no bound for sums of infinitely many modes, no non-linear statement.
-- Λ ≤ 0 only. For Λ > 0 there are instabilities at l = 2 that the large-multipole test does not see (Cuyubamba, Konoplya, Zhidenko, [arXiv:1604.03604](https://arxiv.org/abs/1604.03604)).
+- Λ ≤ 0 only; for Λ > 0 see [quantavane-lovelock-de-sitter-stability](https://github.com/arhancanli/quantavane-lovelock-de-sitter-stability). For Λ > 0 there are instabilities at l = 2 that the large-multipole test does not see (Cuyubamba, Konoplya, Zhidenko, [arXiv:1604.03604](https://arxiv.org/abs/1604.03604)).
 - Real multipole number, or for branes real momentum in the rest frame. In D = 5 the bound |λ_GB| ≤ 1/8 is meant in this sense. Buchel, Hoult and Kovtun ([arXiv:2606.19049](https://arxiv.org/abs/2606.19049)) show that boosted branes are unstable for λ_GB outside [−7/36, 9/100], so also for 9/100 < λ_GB ≤ 1/8. Mode stability here does not mean that the theory is causal.
-- No charge, no rotation.
-- The master equations are cited. The scalar and tensor equations were tested in the full field equations for Gauss–Bonnet gravity in D = 5, 6 (program 4); the vector equation, and the scalar and tensor equations with cubic and higher Lovelock terms, are used as printed.
+- No charge, no rotation. With charge the criterion is false in general (counterexample with Λ = 0 in the repository named above).
+- The master equations are cited. The scalar and tensor equations were tested in the full field equations for Gauss–Bonnet gravity in D = 5, 6 (program 4); with a cubic term, the scalar, tensor and vector equations were tested in D = 7 (program `field_equations_neutral.py` in the repository named above, new in version 1.1); with higher terms they are used as printed.
 
 ## Credits
 - Takahashi and Soda: the master equations, the function T, instability at large multipole number, tensor and vector modes.
