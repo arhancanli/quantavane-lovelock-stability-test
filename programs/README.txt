@@ -1,5 +1,5 @@
 Programs for "The large-multipole test is exact for static Lovelock black holes with non-positive cosmological constant"
-(Arhan Canli, Quantavane), version 1.2
+(Arhan Canli, Quantavane), version 1.3
 
 Python 3.9 or newer. Program 4 needs numpy, the others need no packages. Run everything inside this folder.
 Each program needs about a second or less on one core of a laptop. The last line is RESULT ALL CHECKS PASSED; a check that does

@@ -9,7 +9,7 @@
 \emergencystretch=1.5em
 \title{The large-multipole test is exact for static Lovelock black holes\\ with non-positive cosmological constant}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.2, 25 December 2026. Not peer reviewed.}
+\date{Preprint, version 1.3, 25 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
@@ -214,10 +214,19 @@ The folder \texttt{programs} of the repository
 \begin{center}\url{https://github.com/arhancanli/quantavane-lovelock-stability-test}\end{center}
 contains seven programs. (1)~Identity \eqref{id} from the printed potential \cite[(6.19)]{TS3}, on random backgrounds with $W$ of degree $1$ to $5$, exact fractions. (2)~Identity \eqref{lem} as an identity between polynomials with all letters free. (3)~The Einstein case and the potential of Kodama and Ishibashi \cite{KI1}. (4)~The scalar and tensor master equations in the linearised field equations of Gauss--Bonnet gravity, computed from the full metric in $D=5,6$, exact modulo a prime. (5)~Section~\ref{ends}: regularity at the horizon and the limits at infinity. (6)~The formulas \eqref{speeds} and \eqref{gb}, Corollary~\ref{C} against a scan of both convexity conditions, and the comparison with printed numbers. (7)~An illustration in floating point: number of growing modes on both sides of the threshold, also for cubic Lovelock gravity. Each program contains controls, changed statements that must be rejected. A test at sample points is not a proof; the proofs are the ones on paper.
 
-\section*{Statement on the use of artificial intelligence, and status}
-AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed. Identity \eqref{id} has been checked by J.~Soda (private communication, 25 December 2026). Nobody outside the project has checked the rest, in particular Section~\ref{ends} on the boundary conditions and the proof of Theorem~\ref{A}. The proofs have not been formalized in a proof assistant.
+\section*{Lean files}
+The folder \texttt{lean} of the same repository contains proofs for Lean~4 with Mathlib, without \texttt{sorry} and without added axioms; they were compiled and replayed by the kernel on a public machine. The Lean statements start from the radial equations.
 
-\emph{Changes in version 1.2.} Added: the remark on flat horizons in Section~\ref{res}, the paragraph on two places in \cite{TS4,TS5} in Section~\ref{rel}, the reference \cite{C3} and the acknowledgement; the statement on outside checks was brought up to date. The theorems, the proofs, the programs and the numbers of the equations are the same as in version 1.1.
+\emph{Formalized completely:} Theorem~\ref{B}, with the potential \eqref{V} and with \eqref{fe} as hypothesis (the condition $f'\ne0$ turned out not to be needed), and Lemma~\ref{pos}. As a check of the definitions, for the Schwarzschild hole in $D=4$ the potential \eqref{V} is shown to be the potential of Zerilli.
+
+\emph{Formalized from the master equation on:} if (H1), (H2) hold, $\g>\max(nK,0)$ and $1/T$ is convex on $(r_h,\infty)$, then a solution $\Psi$ of the scalar master equation with $\re\s>0$ is zero if it satisfies the following boundary conditions, with $u=h\Psi$: $\Psi\to0$ and $f\Psi'\to0$ at the horizon; $u$ is bounded and \eqref{bcu} holds at infinity. Here \eqref{fe} and the limits at infinity are derived from $W(\psi)=\mu/r^{n+1}$. Further: the simple form \eqref{ueq}; the formula for $2T'^2-TT''$ with $M$ in the remark on flat horizons, and that $M\ge0$ on $(\psi_\infty,0)$ is sufficient for branes; for Gauss--Bonnet gravity in $D\ge6$ that $M\ge0$, so that the condition on $1/T$ holds, and in $D=6$ the perfect square and its zero; the formula of Corollary~\ref{E}; and, from the printed radial equations and with boundary conditions as hypotheses, that there is no growing vector mode, and no growing tensor mode if $T$ is convex.
+
+\emph{Not formalized:} the linearised field equations, the harmonics and the master equations; Lemmas~\ref{hor} and~\ref{bc}, that is, that growing modes satisfy the boundary conditions above; the existence of growing modes in Theorem~\ref{A}(b) and (c); the thresholds of Corollary~\ref{C} and the case $D=5$; the remark on pure Lovelock gravity. So the Lean files alone do not prove that a black hole has no growing mode.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the Lean files, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed. Identity \eqref{id} has been checked by J.~Soda (private communication, 25 December 2026). Nobody outside the project has checked the rest, in particular Section~\ref{ends} on the boundary conditions and the proof of Theorem~\ref{A}. A part of the proofs has been formalized in Lean~4, see the section ``Lean files''. In particular the master equations, Lemmas~\ref{hor} and~\ref{bc} and Theorem~\ref{A}(b) have not been formalized.
+
+\emph{Changes in version 1.3.} Added: the Lean files and the section on them; the statement on formalization was brought up to date. The theorems, the proofs, the programs and the numbers of the equations are the same as in versions 1.1 and 1.2. Version 1.2 added the remark on flat horizons, the paragraph on two places in \cite{TS4,TS5} and the acknowledgement.
 
 \section*{Acknowledgement}
 We thank J.~Soda, who independently checked and reproduced the $S$-deformation identity \eqref{id} (private communication, 25 December 2026), and who pointed out the two places discussed in Section~\ref{rel}.

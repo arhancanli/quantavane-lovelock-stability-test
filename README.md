@@ -1,6 +1,6 @@
 # The large-multipole test is exact for static Lovelock black holes with non-positive cosmological constant
 
-**Arhan Canli** (Quantavane). Preprint, version 1.2, 25 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.3, 25 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Takahashi and Soda derived master equations for the perturbations of static black holes in every Lovelock theory ([arXiv:1008.1385](https://arxiv.org/abs/1008.1385)) in terms of one function T(r), and showed that a hole is unstable at large multipole number if 2T'² − TT'' < 0 (scalar modes) or T'' < 0 (tensor modes) somewhere outside the horizon ([arXiv:1008.1618](https://arxiv.org/abs/1008.1618)). They left open whether a hole that passes this test is stable. For cosmological constant Λ ≤ 0 it is.
 
@@ -21,6 +21,10 @@ V + f S' − S² = (γ f/(n r)) · (2T'² − TT'')/(TT') · q².
 **Flat horizons.** K = 0 is included: for a black brane with T' > 0 there is no growing scalar mode with real momentum along the brane if and only if 2T'² − TT'' ≥ 0 outside the horizon. This depends only on the theory, not on the mass.
 
 In anti-de Sitter space the boundary condition is that the conformal metric at infinity stays fixed; Section 3 of the paper gives its form for the master variables.
+
+## New in version 1.3
+- Lean 4 proofs in the folder `lean`: Theorem 2 and Lemma 1 completely, Theorem 1(a) from the master equation on. See "Lean" below for what is not formalized.
+- The theorems, the proofs on paper, the programs and the numbers of the equations are unchanged.
 
 ## New in version 1.2
 - A paragraph on two places in the papers of Takahashi and Soda, which J. Soda pointed out: the sentence on scalar stability in D = 6 after equation (61) of [1008.1618](https://arxiv.org/abs/1008.1618), and the scalar criterion for anti-de Sitter black branes, equation (9) of [1108.5041](https://arxiv.org/abs/1108.5041). Theorem 1(a) proves the direction "criterion satisfied, so no growing scalar mode" in both cases, including the case in which 2T'² − TT'' is zero at some radius. For branes this is meant for real momentum in the rest frame.
@@ -57,8 +61,19 @@ Details are in `programs/README.txt`. About a second or less each. The proofs do
 | `check_thresholds.py` | effective speeds, Gauss–Bonnet thresholds, comparison with printed numbers |
 | `check_modes.py` | illustration in floating point: number of growing modes on both sides of the threshold |
 
+## Lean
+The folder `lean` contains 92 theorems for Lean 4.35.0 with Mathlib, no `sorry`, only the axioms `propext`, `Classical.choice`, `Quot.sound`. The workflow `Lean` compiles them, prints the axioms and replays the files through the kernel. `lean/README.md` lists each statement with its Lean name and hypotheses.
+
+| | |
+|---|---|
+| Formalized completely | Theorem 2 (the identity) and Lemma 1 (signs) |
+| Formalized from the master equation on, with the boundary conditions of a growing mode as hypotheses | Theorem 1(a); branes with M ≥ 0; Gauss–Bonnet holes in D ≥ 6 and Einstein gravity, scalar modes; no growing vector mode; no growing tensor mode if T is convex |
+| Not formalized | the linearised field equations and the master equations; Lemmas 2 and 3 (growing modes satisfy these boundary conditions); Theorem 1(b) and every existence of a growing mode; the thresholds of the Gauss–Bonnet corollary and D = 5 |
+
+So the Lean files alone do not prove that a black hole has no growing mode.
+
 ## Status
-Not peer reviewed. The identity of Theorem 2 has been checked by J. Soda (private communication, 25 December 2026). Nobody outside the project has checked the rest, in particular the boundary conditions and the proof of Theorem 1. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+Not peer reviewed. The identity of Theorem 2 has been checked by J. Soda (private communication, 25 December 2026). Nobody outside the project has checked the rest, in particular the boundary conditions and the proof of Theorem 1. A part of the proofs has been formalized in Lean 4 (see "Lean"); the master equations, Lemmas 2 and 3 and Theorem 1(b) have not. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the Lean files, the literature search, the internal checks and the text. The author takes responsibility for the content.
 
 ## Licence
 Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).

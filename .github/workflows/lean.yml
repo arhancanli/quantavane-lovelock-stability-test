@@ -1,0 +1,47 @@
+name: Lean
+on:
+  push:
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# The last step prints the one line that begins with RESULT. It is reached only if every step before it succeeded. The job fails if lake-manifest.json would
+# change, if a file contains sorry or an axiom, if a file does not compile, if the kernel rejects a file, if a main theorem is missing, or if a theorem uses
+# an axiom other than propext, Classical.choice, Quot.sound.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Get Mathlib, at the commit in lake-manifest.json
+        run: |
+          cp lake-manifest.json before.json
+          lake exe cache get > cache.log 2>&1 || { tail -20 cache.log; exit 1; }
+          cmp before.json lake-manifest.json
+          rm before.json
+          lake env lean --version
+      - name: No gaps, no added axioms
+        run: |
+          if grep -nEw 'sorry|admit|native_decide|unsafe|implemented_by|extern|csimp|opaque|set_option' LL*.lean; then exit 1; fi
+          if grep -nE '^ *(private +|noncomputable +)*axiom ' LL*.lean; then exit 1; fi
+      - name: Build all files
+        run: lake build
+      - name: Statements and axioms
+        run: |
+          set -o pipefail
+          lake env lean LLAxioms.lean | tee axioms.txt
+      - name: Replay through the kernel
+        run: |
+          for m in $(ls LL*.lean | grep -v LLAxioms | sed 's/.lean$//'); do echo "replay $m"; lake env leanchecker $m || exit 1; done
+          echo "all files replayed"
+      - name: Main theorems and axioms, result
+        run: python3 check_axioms.py axioms.txt
