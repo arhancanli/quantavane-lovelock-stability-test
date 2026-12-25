@@ -37,7 +37,8 @@ theorem schwarzschildData_reg (hr : 0 < r) : (schwarzschildData m c).Reg r := by
     have h1 := hs.ne'
     rw [(hf s hs).deriv]
     simp only [schwarzschildData]
-    field_simp <;> ring
+    field_simp
+    ring
 
 /-- **The potential `V` of the paper is Zerilli's potential** in the case of the Schwarzschild hole:
 `V = 2f (c²(c+1)r³ + 3c²m r² + 9c m² r + 9m³) / (r³ (c r + 3m)²)`. -/
@@ -51,13 +52,15 @@ theorem V_schwarzschild (hr : 0 < r) (hc : c * r + 3 * m ≠ 0) :
     intro s hs
     have h1 := hs.ne'
     simp only [Data.H, schwarzschildData]
-    field_simp <;> ring
+    field_simp
+    ring
   have hH' : ∀ s : ℝ, 0 < s → deriv (schwarzschildData m c).H s = -(6 * m) / s ^ 2 := by
     intro s hs
     have h1 := hs.ne'
     rw [(schwarzschildData_reg hs).deriv_H, hT, hTr]
     simp only [schwarzschildData]
-    field_simp <;> ring
+    field_simp
+    ring
   have hr0 := hr.ne'
   have hH : (schwarzschildData m c).H r ≠ 0 := by rw [hHs r hr]; exact div_ne_zero (mul_ne_zero two_ne_zero hc) hr0
   have hcont : ContinuousAt (fun s : ℝ => c * s + 3 * m) r := by fun_prop
@@ -68,14 +71,21 @@ theorem V_schwarzschild (hr : 0 < r) (hc : c * r + 3 * m ≠ 0) :
     have h2 : (schwarzschildData m c).H s ≠ 0 := by rw [hHs s hs]; exact div_ne_zero (mul_ne_zero two_ne_zero hcs') h1
     rw [Data.S₀, (schwarzschildData_reg hs).deriv_h_div h2, hH' s hs, hHs s hs, hT', hT, hTr]
     simp only [schwarzschildData]
-    field_simp <;> ring
+    field_simp
+    ring
   have d1 : HasDerivAt (fun s : ℝ => -(3 * m * (s - 2 * m)) / (s ^ 2 * (c * s + 3 * m))) _ r :=
     (((hasDerivAt_id' r).sub_const (2 * m)).const_mul (3 * m)).fun_neg.fun_div
       ((hasDerivAt_pow 2 r).fun_mul (((hasDerivAt_id' r).const_mul c).add_const (3 * m))) (mul_ne_zero (pow_ne_zero 2 hr0) hc)
   rw [Data.V, (schwarzschildData_reg hr).deriv_mul_h_div hH, (d1.congr_of_eventuallyEq e).deriv, e.eq_of_nhds, hH' r hr, hHs r hr, hT', hT, hTr]
   simp only [schwarzschildData]
   push_cast
-  field_simp <;> ring
+  -- `X = c r + 3m` as a letter of its own, and `c = (X - 3m)/r`: then only `r` and `X` are in the denominators
+  obtain ⟨X, hX⟩ : ∃ X, X = c * r + 3 * m := ⟨_, rfl⟩
+  have hcX : c = (X - 3 * m) / r := by rw [hX, eq_div_iff hr0]; ring
+  rw [← hX] at hc ⊢
+  rw [hcX]
+  field_simp
+  ring
 
 /-- **Corollary 4 of the paper**, the formula: for Einstein gravity and `μ > 0`, `V + f S' - S² = (γ f / r²) q²` for all `r ≥ rh`. -/
 theorem einstein_identity {n : ℕ} {K μ γ rh ψinf l : ℝ} {ψ : ℝ → ℝ} (h : LovelockHole n K μ rh ψinf (gaussBonnet 0 l) ψ) (hγ : 0 < γ)
@@ -99,6 +109,6 @@ theorem einstein_identity {n : ℕ} {K μ γ rh ψinf l : ℝ} {ψ : ℝ → ℝ
   have e : r ^ (2 * n - 4) = r ^ (n - 1) * r ^ (n - 1) / r ^ 2 := by
     rw [eq_div_iff (pow_ne_zero 2 h0), ← pow_add, ← pow_add]; congr 1; have := h.two_le; omega
   rw [hR.identity hn0 (hE.H_pos hr).ne' (hE.den_pos hμ hr).ne', h.convexity_eq hr, M_einstein, h1, hT, hT', e, h2, h3]
-  field_simp <;> ring
+  field_simp
 
 end Lovelock
