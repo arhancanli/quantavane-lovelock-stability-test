@@ -9,7 +9,7 @@
 \emergencystretch=1.5em
 \title{The large-multipole test is exact for static Lovelock black holes\\ with non-positive cosmological constant}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 24 December 2026. Not peer reviewed.}
+\date{Preprint, version 1.2, 25 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
@@ -40,7 +40,7 @@ where $g_K$ is a compact space of constant curvature $K$ (the round sphere, a fl
 \item[] $\psi_\infty<0$: \emph{the conformal boundary metric is fixed}, that is, in some gauge all components in the frame $f^{1/2}dt$, $f^{-1/2}dr$, $r\,e^i$ tend to $0$.
 \end{itemize}
 
-\subsection{Results}
+\subsection{Results}\label{res}
 \begin{theorem}\label{A} Assume \emph{(H1)} and \emph{(H2)}.
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item[(a)] If $1/T$ is convex on $(r_h,\infty)$, i.e.\ $2T'^2-TT''\ge0$, there is no growing scalar mode, for any $\g>\max(nK,0)$.
@@ -78,12 +78,24 @@ This is a second proof, by one formula, of the part $\la\le0$ of the scalar stab
 \begin{remark}[pure Lovelock] Let $W=\psi^N$, $K=1$ and $\psi_\infty=0$. Then $T$ is a multiple of $r^p$ with $p=(n+1-2N)/N$. Here $W'(\psi_\infty)=0$ for $N\ge2$, so (H1) fails, but in the flat case the proof uses only that $f\to1$, $T\to\infty$, $rf'\to0$ and $V=O(r^{-2})$ at infinity. (H2) means $D>2N+1$; $1/T$ is convex, and $T$ is convex if and only if $D\ge3N+1$. So these holes have no growing mode if and only if $D\ge3N+1$. The stability for $D\ge3N+1$ is the result of \cite{GBD}; the instability for $D=2N+2$ is in \cite{GDa}.
 \end{remark}
 
+\begin{remark}[flat horizons, black branes] The case $K=0$ is part of Theorems~\ref{A} and \ref{B}, for a flat torus and for $\mathbb R^n$ with plane waves of real momentum $k\ne0$ along the brane, $\g=k^2$. The proofs below need no change for it, and the hypotheses become simpler. By \eqref{fe} at the horizon, $r_hf'(r_h)=(n+1)\mu/T(r_h)$. So $\mu>0$, and the horizon is never degenerate. Further $\psi$ falls from $0$ at $r_h$ to $\psi_\infty<0$, the largest negative zero of $W$, and (H1) says only that $W'>0$ on $[\psi_\infty,0]$. Lemma~\ref{pos} with $K=0$, $\mu>0$ gives $0<q\le1$, so the right side of \eqref{id} has the sign of $2T'^2-TT''$. For vector plane waves the number $\kappa=k^2/(n-1)$ in the proof of (c) is clearly positive. For every $K$ one gets from $r\psi'=-(n+1)W/W'$
+\begin{gather*} 2T'^2-TT''=\frac{r^{2n-4}}{W'(\psi)^2}\,M[\psi],\\
+M=n(n-1)W'^4-3n(n+1)\,WW''W'^2+(n+1)^2W^2\bigl(3W''^2-W'W^{\prime\prime\prime}\bigr);\end{gather*}
+this $M$ is \cite[(9)]{TS5}. For $K=0$ the function $\psi$ takes every value in $(\psi_\infty,0)$ outside the horizon. So, if (H2) holds, a black brane has no growing scalar mode if and only if $M\ge0$ on $(\psi_\infty,0)$. This is a condition on the theory alone, the same for every $\mu$.
+\end{remark}
+
 \subsection{Relation to other work}\label{rel}
 \emph{Effective speeds.} Reall, Tanahashi and Way \cite{RTW} define for every static Lovelock hole three functions $c_T,c_V,c_S$, the effective squared speeds of the three types of gravitons, and show that the linearised equations are not hyperbolic where one of them is negative. In terms of $T$ their formulas (5.13), (5.14) are
 \begin{equation}\label{speeds} c_T=\frac{rT''}{(n-2)T'},\qquad c_V=\frac{rT'}{(n-1)T},\qquad c_S=\frac{r(2T'^2-TT'')}{nTT'} .\end{equation}
 So ``$T$ and $1/T$ are convex'' says exactly that no effective squared speed is negative outside the horizon. Theorem~\ref{A} can be read like this: for $\Lambda\le0$, a static ghost-free hole that is unstable has already lost hyperbolicity.
 
-\emph{Special cases of sufficiency.} Two papers state special cases of (a) without a proof for all multipoles: \cite{TS4}, after equation (61), for the scalar modes of flat holes in $D=6$, and \cite[Section~3]{KZ4} for $D=5$ in anti-de~Sitter space, on the basis of effective potentials constructed for the lowest multipoles; for $D=6$ the latter reports a numerical search without growing modes. For tensor modes in $D=6$ a proof is in \cite{BDG}.
+\emph{Special cases of sufficiency.} Two papers state special cases of (a) without a proof for all multipoles: \cite{TS4}, after equation (61), for the scalar modes of flat holes in $D=6$, and \cite[Section~3]{KZ4} for $D=5$ in anti-de~Sitter space, on the basis of effective potentials constructed for the lowest multipoles; for $D=6$ the latter reports a numerical search without growing modes. For tensor modes in $D=6$ a proof is in \cite{BDG}, where it is also stated, without a proof for the other modes, that these holes are unstable only below the critical mass.
+
+\emph{Two places in the papers of Takahashi and Soda (new in version 1.2).} J.~Soda drew our attention to them. The master equations, the criterion, the proof that $2T'^2-TT''<0$ somewhere outside the horizon implies instability, and the necessary and sufficient condition for tensor modes are theirs \cite{TS3,TS4}. Theorem~\ref{A}(a) adds the other direction for scalar modes.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Flat spherical Gauss--Bonnet holes in $D=6$} \cite[Section~VI]{TS4}. With $a_2=\al/3>0$ their equation (61) is $M[\psi]=12\,(-1+3a_2\psi+9a_2^2\psi^2)^2>0$, where $M$ has the sign of $2T'^2-TT''$. The next sentence is: ``Therefore, black holes are stable under scalar perturbations.'' This step is an inference; it is not proved there, and by the remark in their Section~V that we quoted above it does not follow from the sign alone. Before, \cite{GD} had found no scalar instability in $D>5$ with test functions, and called this study incomplete, and \cite{BDG} had stated that these holes are unstable only below the critical mass, with a proof for the tensor modes. Theorem~\ref{A}(a) proves the step for every mass: here $\mu=r_h^3+\al r_h$, $W'=1+2\al\psi>0$, $r_hf'(r_h)=(3r_h^2+\al)/(r_h^2+2\al)>0$, and (H2) holds by Corollary~\ref{C}. The square is in fact zero at $a_2\psi=(\sqrt5-1)/6$, that is at $r^5=\al\mu$, and this radius lies outside the horizon if $r_h^2<\frac{1+\sqrt5}2\,\al$. The theorem covers this case too, because it asks only for $2T'^2-TT''\ge0$. The instability of small holes in $D=6$ is one of tensor modes, as they say.
+\item \emph{Anti-de~Sitter black branes} \cite[Section~III]{TS5}, in every dimension, with figures for $D=10$ and $11$. There a scalar instability is stated for $M[\psi]<0$, their (9), at some $\psi$ between the value at infinity and the horizon, with reference to \cite{TS4}, and the couplings are sorted by this sign. That $M\ge0$ excludes growing scalar modes is not proved there. It follows from Theorem~\ref{A}(a) and the remark on flat horizons in Section~\ref{res}, for branes with $W'>0$ and $T'>0$, for modes with real momentum along the brane in its rest frame, and with the conformal boundary metric fixed. The argument for the instability in \cite{TS4} is written for flat spherical holes; part (b) contains the case of branes. So the sign of $M$ is an exact criterion for these modes. We have not recomputed the figures.
+\end{itemize}
 
 \emph{Computer-assisted work of A.~D.~Ignatius.} Several verification packages were deposited on Zenodo in November and December 2026. The first \cite{Ig1}, dated 30~November, has the title ``Verification bundle for: High-harmonic scalar stability at zeros of the eikonal coefficient for spherical Lovelock black holes''. On 24~December its page answered that the record is gone, and only the entry in the DataCite catalogue (title, author, one sentence) could be read. The later packages (5, 8 and 14~December, \cite{Ig2}) belong to a paper ``Mode stability at the eikonal threshold: critical Einstein--Gauss--Bonnet black holes \dots''. According to their description they contain interval-arithmetic certificates for the scalar modes of flat spherical Gauss--Bonnet holes in $D=5$, from the critical radius upwards, and in $D=6$, for all $l\ge2$, and cutoffs from a theorem for large $l$. We found the packages but not the text of either paper, so we cannot say how much of Theorem~\ref{A} is stated there; we did not rerun the certificates. The flat, spherical cases $D=5$ and $6$ at and above the threshold should be credited to this work. The proof below is independent of it and does not use a computer.
 
@@ -94,7 +106,7 @@ So ``$T$ and $1/T$ are convex'' says exactly that no effective squared speed is 
 \subsection{Limits}\label{lim}
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item Single modes of the linearised equations. No rate of decay, no bound for sums of infinitely many modes, nothing non-linear. Mode stability in our sense does not mean that the theory is causal.
-\item Static holes in vacuum with $\psi_\infty\le0$. For $\Lambda>0$ the statement is false: Gauss--Bonnet--de~Sitter holes have an instability at $l=2$ outside the eikonal region \cite{CKZ}. The proof fails there because $f'$ changes sign and $q$ has a pole. What replaces the statement for $\Lambda>0$ is in \cite{C2}.
+\item Static holes in vacuum with $\psi_\infty\le0$. For $\Lambda>0$ the statement is false: Gauss--Bonnet--de~Sitter holes have an instability at $l=2$ outside the eikonal region \cite{CKZ}. The proof fails there because $f'$ changes sign and $q$ has a pole. What replaces the statement for $\Lambda>0$ is in \cite{C2}. For slowly rotating Lovelock holes with $\Lambda>0$ see \cite{C3}, where the same two convexity conditions, in strict form, are hypotheses of an existence theorem.
 \item Without charge. The master equations of charged Lovelock holes are in \cite{Tak1,Tak}. With charge the statement is false in general: there is a counterexample in cubic Lovelock gravity with $D=7$ and $\Lambda=0$ \cite{C2}.
 \item Holes without ghosts, with a non-degenerate horizon, on a branch with $W'>0$.
 \item The master equations are cited from \cite{TS3}. For Gauss--Bonnet gravity in $D=5,6$ we tested the scalar and the tensor equation in the full linearised field equations (program~4). New in version 1.1: the scalar, tensor and vector equations with a cubic Lovelock term were tested in the same way in $D=7$, $K=1$, by another program in the repository of \cite{C2}. With terms of fourth and higher order they are used as printed.
@@ -203,7 +215,12 @@ The folder \texttt{programs} of the repository
 contains seven programs. (1)~Identity \eqref{id} from the printed potential \cite[(6.19)]{TS3}, on random backgrounds with $W$ of degree $1$ to $5$, exact fractions. (2)~Identity \eqref{lem} as an identity between polynomials with all letters free. (3)~The Einstein case and the potential of Kodama and Ishibashi \cite{KI1}. (4)~The scalar and tensor master equations in the linearised field equations of Gauss--Bonnet gravity, computed from the full metric in $D=5,6$, exact modulo a prime. (5)~Section~\ref{ends}: regularity at the horizon and the limits at infinity. (6)~The formulas \eqref{speeds} and \eqref{gb}, Corollary~\ref{C} against a scan of both convexity conditions, and the comparison with printed numbers. (7)~An illustration in floating point: number of growing modes on both sides of the threshold, also for cubic Lovelock gravity. Each program contains controls, changed statements that must be rejected. A test at sample points is not a proof; the proofs are the ones on paper.
 
 \section*{Statement on the use of artificial intelligence, and status}
-AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed. Identity \eqref{id} has been checked by J.~Soda (private communication, 25 December 2026). Nobody outside the project has checked the rest, in particular Section~\ref{ends} on the boundary conditions and the proof of Theorem~\ref{A}. The proofs have not been formalized in a proof assistant.
+
+\emph{Changes in version 1.2.} Added: the remark on flat horizons in Section~\ref{res}, the paragraph on two places in \cite{TS4,TS5} in Section~\ref{rel}, the reference \cite{C3} and the acknowledgement; the statement on outside checks was brought up to date. The theorems, the proofs, the programs and the numbers of the equations are the same as in version 1.1.
+
+\section*{Acknowledgement}
+We thank J.~Soda, who independently checked and reproduced the $S$-deformation identity \eqref{id} (private communication, 25 December 2026), and who pointed out the two places discussed in Section~\ref{rel}.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{ACK} T.~Andrade, E.~C\'aceres, C.~Keeler, Boundary causality versus hyperbolicity for spherical black holes in Gauss--Bonnet gravity, Class.\ Quant.\ Grav.\ 34 (2017) 135003, arXiv:1610.06078.
@@ -217,6 +234,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{CEP} X.~O.~Camanho, J.~D.~Edelstein, M.~F.~Paulos, Lovelock theories, holography and the fate of the viscosity bound, JHEP 05 (2011) 127, arXiv:1010.1682.
 \bibitem{Ca} A.~Canli, Scalar-type mode stability of static vacuum black holes with a cosmological constant in every dimension, preprint, 24 December 2026, \url{https://github.com/arhancanli/quantavane-black-hole-stability}.
 \bibitem{C2} A.~Canli, Low multipoles decide: static Lovelock black holes with a positive cosmological constant or with charge, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-lovelock-de-sitter-stability}.
+\bibitem{C3} A.~Canli, Rotating black holes in Lovelock gravity with a positive cosmological constant: existence at finite coupling for small rotation, and an instability, preprint, 25 December 2026, \url{https://github.com/arhancanli/quantavane-rotating-lovelock-black-holes}.
 \bibitem{CKZ} M.~A.~Cuyubamba, R.~A.~Konoplya, A.~Zhidenko, Quasinormal modes and a new instability of Einstein--Gauss--Bonnet black holes in the de~Sitter world, Phys.\ Rev.\ D 93 (2016) 104053, arXiv:1604.03604.
 \bibitem{DG1} G.~Dotti, R.~J.~Gleiser, Gravitational instability of Einstein--Gauss--Bonnet black holes under tensor mode perturbations, Class.\ Quant.\ Grav.\ 22 (2005) L1, arXiv:gr-qc/0409005.
 \bibitem{DG2} G.~Dotti, R.~J.~Gleiser, Linear stability of Einstein--Gauss--Bonnet static spacetimes. Part I: tensor perturbations, Phys.\ Rev.\ D 72 (2005) 044018, arXiv:gr-qc/0503117.
